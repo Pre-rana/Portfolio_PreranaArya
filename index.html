@@ -17,10 +17,11 @@
       <a class="logo" href="#home">Portfolio</a>
       <nav class="nav">
         <a href="#home">Intro</a>
-        <a href="#academics">Academics</a>
         <a href="#projects">Projects</a>
-        <a href="#experience">Experience</a>
         <a href="#skills">Skills</a>
+        <a href="#certifications">Certifications</a>
+        <a href="#experience">Experience</a>
+        <a href="#achievements">Achievements</a>
         <a href="#contact">Contact</a>
       </nav>
     </div>
@@ -28,8 +29,9 @@
   <main id="home">
     <section class="hero" aria-label="Introduction">
       <div class="container">
-        <h1>Hi, I'm Prerana Arya</h1>
-        <p>I’m a tech-driven problem solver and a decisive leader who excels where innovation meets execution. I lead teams with clarity, operate confidently under pressure, and turn ambitious ideas into real, measurable outcomes.</p>
+        <h1>Prerana Arya</h1>
+        <p>Computer Science Undergraduate at IGDTUW | Full Stack Developer | Ex-President at AssetMerkle</p>
+        <p>Tech-driven problem solver who enjoys building efficient, user-centric solutions. Thriving on learning new technologies, tackling complex challenges, and turning ideas into reliable and impactful products.</p>
         <div class="cta">
           <a class="btn primary" href="#projects">View Projects</a>
           <a class="btn ghost" href="#contact">Get In Touch</a>
@@ -37,106 +39,59 @@
       </div>
     </section>
 
-    <section id="academics" class="section">
-      <div class="container">
-        <h2>Achievements</h2>
-        <ul class="timeline">
-          <li>
-            <div class="time">2026</div>
-            <div class="content">
-              <h3>Qualified for Hack4Delhi 2026 Finals</h3>
-              <p>An initiative by IEEE NSUT and HN India.</p>
-            </div>
-          </li>
-          <li>
-            <div class="time">2024</div>
-            <div class="content">
-              <h3>Qualified for SIH 2024 Semi Finals</h3>
-              <p>Smart India Hackathon 2024.</p>
-            </div>
-          </li>
-        </ul>
-      </div>
-    </section>
 
     <section id="projects" class="section">
       <div class="container">
         <h2>Technical Projects</h2>
         <div class="grid projects">
           <article class="card">
-            <h3>Delhi Vision — Environment Intelligence Platform</h3>
-            <ul class="tags">
-              <li>React.js</li><li>TailwindCSS</li><li>Leaflet.js</li><li>GeoJSON</li><li>Node.js</li>
-            </ul>
-            <ul class="bullets">
-              <li>A team project selected for Hack4Delhi by Delhi Govt. Developed a ward-level environmental monitoring and decision-support system integrating air, water and soil pollution data.</li>
-              <li>Implemented GIS-based spatial analysis, baseline caching, weighted causality modeling and environmental health scoring to support policy simulation.</li>
-              <li>Impact: Enabled data-driven interventions for both government authorities and citizens by identifying high-impact zones and delivering ward-specific pollution insights and alerts.</li>
-            </ul>
-            <div class="actions">
-              <a class="btn small primary" href="https://delhi-vision.vercel.app/" target="_blank" rel="noopener">Live</a>
+            <div class="card-image">
+              <img src="delhi_vision.png" alt="Delhi Vision Project">
+            </div>
+            <div class="card-content">
+              <h3>Delhi Vision — Environment Intelligence Platform</h3>
+              <ul class="tags">
+                <li>React.js</li><li>TailwindCSS</li><li>Leaflet.js</li><li>GeoJSON</li><li>Node.js</li>
+              </ul>
+              <p class="description">Selected for Hack4Delhi 2026, built a ward-level environmental intelligence platform integrating 3 pollution domains : air, water, soil with GIS-based analytics and health scoring to identify high-impact pollution zones across Delhi.</p>
+              <div class="actions">
+                <a class="btn small primary" href="https://delhi-vision.vercel.app/" target="_blank" rel="noopener">Live</a>
+              </div>
             </div>
           </article>
           <article class="card">
-            <h3>Dharohar — Qualified for SIH’24 Semi Finals</h3>
-            <ul class="tags">
-              <li>HTML</li><li>CSS</li><li>JavaScript</li>
-            </ul>
-            <ul class="bullets">
-              <li>Built an e-commerce platform bridging local artisans with the Indian diaspora, promoting sustainable trade and heritage.</li>
-              <li>Leveraging India Post for reliable global delivery, Dharohar ensures that authentic, artisanal products reach a global audience, enhancing international appreciation and demand. Integrated product listings, cart, order tracking and secure checkout features.</li>
-              <li>Impact: Will boost visibility for Indian cultural products and improve market accessibility for underserved local artisans.</li>
-            </ul>
-            <div class="actions">
-              <a class="btn small ghost" href="https://github.com/Pre-rana/Dharohar" target="_blank" rel="noopener">Code</a>
+            <div class="card-image">
+              <img src="dharohar.png" alt="Dharohar Project">
+            </div>
+            <div class="card-content">
+              <h3>Dharohar — Qualified for SIH’24 Semi Finals</h3>
+              <ul class="tags">
+                <li>HTML</li><li>CSS</li><li>JavaScript</li>
+              </ul>
+              <p class="description">Designed a digital marketplace for Indian artisans, integrating global product discovery, order management, and logistics workflows to make handcrafted products accessible to international buyers.</p>
+              <div class="actions">
+                <a class="btn small ghost" href="https://github.com/Pre-rana/Dharohar" target="_blank" rel="noopener">Code</a>
+              </div>
             </div>
           </article>
           <article class="card">
-            <h3>File System Management</h3>
-            <ul class="tags">
-              <li>Linux OS</li><li>C</li>
-            </ul>
-            <ul class="bullets">
-              <li>Created a terminal-based automated file system utility for Linux, improving file retrieval efficiency. Categorized files into predefined folders (Images, Videos etc.) using system calls.</li>
-              <li>Enhanced productivity by automating file organization, reducing manual effort. Handled command-line logic, file I/O handling and performance tuning for large directories.</li>
-              <li>Impact: Optimized for speed and resource efficiency, ensuring fast classification even for large file directories on constrained systems.</li>
-            </ul>
-            <div class="actions">
-              <a class="btn small ghost" href="https://github.com/Pre-rana/FileSystemOrganizerLinux" target="_blank" rel="noopener">Code</a>
+            <div class="card-image">
+              <img src="linux.png" alt="File System Management Project">
+            </div>
+            <div class="card-content">
+              <h3>File System Management</h3>
+              <ul class="tags">
+                <li>Linux OS</li><li>C</li>
+              </ul>
+              <p class="description">Built a Linux-based file management utility that automatically categorized files into predefined directories, reducing manual organization effort and improving retrieval efficiency for large file collections. It offers terminal-based Linux automation tool using system calls and file I/O operations.</p>
+              <div class="actions">
+                <a class="btn small ghost" href="https://github.com/Pre-rana/FileSystemOrganizerLinux" target="_blank" rel="noopener">Code</a>
+              </div>
             </div>
           </article>
         </div>
       </div>
-    </section>
-
-    <section id="experience" class="section">
-      <div class="container">
-        <h2>Experience</h2>
-        <ul class="timeline">
-          <li>
-            <div class="time">Dec 2024 – Jan 2025</div>
-            <div class="content">
-              <h3>Centre for Development of Advanced Computing, Noida — Ethical Hacking and Penetration Testing (Virtual Internship)</h3>
-              <ul class="bullets">
-                <li>Applied security tools like Wireshark, Amass and Google Dorking to perform system reconnaissance and asset discovery.</li>
-                <li>Explored real-time data analysis pipelines and learned to document findings for cross-functional teams.</li>
-              </ul>
-            </div>
-          </li>
-          <li>
-            <div class="time">May 2024 – July 2024</div>
-            <div class="content">
-              <h3>Dept. of Artificial Intelligence and Data Science, IGDTUW — Mobile Application Developer Intern</h3>
-              <ul class="bullets">
-                <li>Built AI-integrated mobile applications using Flutter and Dart, designing interactive and responsive user interfaces.</li>
-                <li>Optimized performance and collaborated in sprint planning, feature breakdown, and iterative development across the SDLC.</li>
-              </ul>
-            </div>
-          </li>
-        </ul>
-      </div>
-    </section>
- 
+    </section> 
 
     <section id="skills" class="section">
       <div class="container">
@@ -150,6 +105,7 @@
               <li><span class="tech"><img class="tech-logo" src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/cplusplus/cplusplus-original.svg" alt="C++" loading="lazy">C++</span></li>
               <li><span class="tech"><img class="tech-logo" src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/html5/html5-original.svg" alt="HTML" loading="lazy">HTML</span></li>
               <li><span class="tech"><img class="tech-logo" src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/css3/css3-original.svg" alt="CSS" loading="lazy">CSS</span></li>
+              <li><span class="tech"><img class="tech-logo" src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/javascript/javascript-original.svg" alt="JavaScript" loading="lazy">JavaScript</span></li>
               <li><span class="tech"><img class="tech-logo" src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/dart/dart-original.svg" alt="Dart" loading="lazy">Dart</span></li>
               <li><span class="tech"><img class="tech-logo" src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/mysql/mysql-original.svg" alt="SQL" loading="lazy">SQL</span></li>
             </ul>
@@ -178,6 +134,133 @@
         </div>
       </div>
     </section>
+
+    <section id="learning" class="section">
+      <div class="container">
+        <h2>Currently Learning...</h2>
+        <ul class="tech-list">
+          <li><span class="tech"><img class="tech-logo" src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/mongodb/mongodb-original.svg" alt="MongoDB" loading="lazy">MongoDB</span></li>
+          <li><span class="tech"><img class="tech-logo" src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/express/express-original.svg" alt="Express" loading="lazy">Express</span></li>
+          <li><span class="tech"><img class="tech-logo" src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/react/react-original.svg" alt="React" loading="lazy">React</span></li>
+          <li><span class="tech"><img class="tech-logo" src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/nodejs/nodejs-original.svg" alt="Node.js" loading="lazy">Node.js</span></li>
+        </ul>
+      </div>
+    </section>
+
+    <section id="certifications" class="section">
+      <div class="container">
+        <h2>Certifications</h2>
+        <div class="grid certifications">
+          <div class="cert-card">
+            <div class="cert-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path><polyline points="22 4 12 14.01 9 11.01"></polyline></svg>
+            </div>
+            <div class="cert-info">
+              <h3>Ethical Hacking and Penetration Testing [Issued by C-DAC Noida]</h3>
+              <div class="actions">
+                <a class="btn small ghost" href="https://drive.google.com/file/d/1VJFjW7443k6t5mKbO7-FO9glW1yHU6Ub/view?usp=drive_link" target="_blank" rel="noopener">View Certificate</a>
+              </div>
+            </div>
+          </div>
+          <div class="cert-card">
+            <div class="cert-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path><polyline points="22 4 12 14.01 9 11.01"></polyline></svg>
+            </div>
+            <div class="cert-info">
+              <h3>Mobile Application Development</h3>
+              <div class="actions">
+                <a class="btn small ghost" href="https://drive.google.com/file/d/11GMdX4jdJvImsoY2Pge1mQ6Ka7ND3-zH/view?usp=sharing" target="_blank" rel="noopener">View Certificate</a>
+              </div>
+            </div>
+          </div>
+          <div class="cert-card">
+            <div class="cert-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path><polyline points="22 4 12 14.01 9 11.01"></polyline></svg>
+            </div>
+            <div class="cert-info">
+              <h3>Full Stack Development Course</h3>
+              <div class="actions">
+                <a class="btn small ghost" href="https://drive.google.com/file/d/1LJap2AXcsi9MW83epE9etnB1YMEMoTo9/view?usp=drive_link" target="_blank" rel="noopener">View Certificate</a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="experience" class="section">
+      <div class="container">
+        <h2>Experience</h2>
+        <ul class="timeline">
+          <li>
+            <div class="time">Dec 2024 – Jan 2025</div>
+            <div class="content">
+              <h3>Centre for Development of Advanced Computing, Noida — Ethical Hacking and Penetration Testing</h3>
+              <ul class="bullets">
+                <li>Applied security tools like Wireshark, Amass and Google Dorking to perform system reconnaissance and asset discovery.</li>
+                <li>Explored real-time data analysis pipelines and learned to document findings for cross-functional teams.</li>
+              </ul>
+            </div>
+          </li>
+          <li>
+            <div class="time">May 2024 – July 2024</div>
+            <div class="content">
+              <h3>Dept. of Artificial Intelligence and Data Science, IGDTUW — Mobile Application Developer Intern</h3>
+              <ul class="bullets">
+                <li>Built AI-integrated mobile applications using Flutter and Dart, designing interactive and responsive user interfaces.</li>
+                <li>Optimized performance and collaborated in sprint planning, feature breakdown, and iterative development across the SDLC.</li>
+              </ul>
+            </div>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <section id="achievements" class="section">
+      <div class="container">
+        <h2>Achievements</h2>
+        <ul class="timeline">
+          <li>
+            <div class="time">2026</div>
+            <div class="content">
+              <h3>Qualified for Hack4Delhi 2026 Finals</h3>
+              <p>An initiative by IEEE NSUT and HN India.</p>
+            </div>
+          </li>
+          <li>
+            <div class="time">2024</div>
+            <div class="content">
+              <h3>Qualified for SIH 2024 Semi Finals</h3>
+              <p>Smart India Hackathon 2024.</p>
+            </div>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <section id="leadership" class="section">
+      <div class="container">
+        <h2>Co-Scholastic Pursuits</h2>
+        <div class="card leadership-card">
+          <div class="card-content">
+            <div class="leadership-header">
+              <h3>President — AssetMerkle, IGDTUW</h3>
+              <span class="leadership-badge">Leadership</span>
+            </div>
+            <p class="description">Leading one of the most active tech communities at IGDTUW, driving innovation and fostering a culture of continuous learning.</p>
+            <ul class="bullets">
+              <li>Led a diverse team of 85+ members, overseeing community growth and strategic initiatives.</li>
+              <li>Organized 2 major hackathons and numerous workshops, scaling hackathon participation to 2000+ registrations.</li>
+              <li>Managed end-to-end sponsorships and strategic partnerships for large-scale nationwide events.</li>
+              <li>Achieved a 2.5x growth in community engagement through targeted outreach and impactful programming.</li>
+              <li>Demonstrated exceptional public speaking and crowd management skills during flagship events.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+
     <section id="contact" class="section">
       <div class="container">
         <h2>Contact</h2>
