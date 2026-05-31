@@ -564,82 +564,125 @@ input::placeholder, textarea::placeholder {
   margin-top: 8px;
 }
 
+/* GitHub Stats Section */
+.github-card {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  overflow: hidden;
+  width: 100%;
+}
+
+.github-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 20px;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.github-chart {
+  width: 100%;
+  overflow-x: auto;
+  padding: 10px 0;
+  margin-bottom: 15px;
+  display: flex;
+  justify-content: center;
+}
+
+.github-chart img {
+  max-width: 100%;
+  min-width: 700px; /* Ensure tiles are readable */
+  height: auto;
+  filter: saturate(1.2);
+}
+
+/* Custom scrollbar for chart overflow on mobile */
+.github-chart::-webkit-scrollbar {
+  height: 6px;
+}
+
+.github-chart::-webkit-scrollbar-track {
+  background: rgba(255,255,255,0.05);
+}
+
+.github-chart::-webkit-scrollbar-thumb {
+  background: var(--border);
+  border-radius: 10px;
+}
+
 @media (max-width: 720px) {
   .hero h1 { font-size: 32px; }
   .form-row { grid-template-columns: 1fr; }
 }
 
-/* Side Socials */
-.side-socials {
+/* Social Sidebar */
+.social-sidebar {
   position: fixed;
-  bottom: 0;
-  right: 40px;
+  right: 20px;
+  top: 50%;
+  transform: translateY(-50%);
   display: flex;
   flex-direction: column;
-  align-items: center;
-  gap: 24px;
-  z-index: 100;
+  gap: 15px;
+  z-index: 1000;
 }
 
-.side-socials a {
-  transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+.social-sidebar a {
+  text-decoration: none;
+  color: white;
+  background: rgba(42, 31, 26, 0.8);
+  width: 48px;
+  height: 48px;
   display: flex;
   align-items: center;
   justify-content: center;
-  text-decoration: none;
-  width: 44px;
-  height: 44px;
   border-radius: 50%;
-  background: rgba(255, 255, 255, 0.03);
+  transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
   box-shadow: 0 0 15px rgba(255, 255, 255, 0.05);
-  border: 1px solid rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  backdrop-filter: blur(4px);
 }
 
-.side-socials a:hover {
-  transform: translateY(-5px);
-  background: rgba(255, 255, 255, 0.1);
-  box-shadow: 0 0 25px rgba(255, 255, 255, 0.3);
-  border-color: rgba(255, 255, 255, 0.2);
+.social-sidebar a:hover {
+  transform: translateX(-8px) scale(1.1);
+  background: rgba(179, 107, 53, 0.2);
+  box-shadow: 0 0 25px rgba(255, 255, 255, 0.3), 0 0 15px var(--accent);
+  border-color: var(--accent-2);
 }
 
-.side-socials img, 
-.side-socials svg {
-  width: 28px;
-  height: 28px;
-  filter: grayscale(1) brightness(1.2) drop-shadow(0 0 2px rgba(179, 107, 53, 0.3));
-  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+.social-sidebar img,
+.social-sidebar svg {
+  width: 24px;
+  height: 24px;
+  transition: all 0.3s ease;
 }
 
-.side-socials a:hover img,
-.side-socials a:hover svg {
-  filter: grayscale(0) brightness(1.3) drop-shadow(0 0 8px var(--accent));
+.social-sidebar .github-icon {
+  filter: invert(48%) sepia(79%) saturate(2476%) hue-rotate(114deg) brightness(91%) contrast(81%);
 }
 
-.side-socials .email-icon {
-  stroke: var(--muted);
-  filter: drop-shadow(0 0 2px rgba(179, 107, 53, 0.2));
+.social-sidebar a:hover .github-icon {
+  filter: invert(48%) sepia(79%) saturate(2476%) hue-rotate(114deg) brightness(1.2) contrast(1);
 }
 
-.side-socials a:hover .email-icon {
-  stroke: var(--accent-2);
-  filter: drop-shadow(0 0 10px var(--accent));
+.social-sidebar a:hover img,
+.social-sidebar a:hover svg {
+  transform: scale(1.1);
+  filter: drop-shadow(0 0 8px var(--accent));
 }
 
-.side-socials .line {
-  width: 1px;
-  height: 90px;
-  background: linear-gradient(to bottom, var(--border), var(--accent), transparent);
-  box-shadow: 0 0 4px rgba(179, 107, 53, 0.2);
+.social-sidebar .email-icon {
+  stroke: var(--txt);
 }
 
-@media (max-width: 1024px) {
-  .side-socials {
-    right: 20px;
-  }
+.social-sidebar a:hover .email-icon {
+  stroke: white;
 }
 
 @media (max-width: 768px) {
-  .side-socials {
+  .social-sidebar {
     display: none;
   }
 }
