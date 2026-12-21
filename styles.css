@@ -273,6 +273,14 @@ button, a { -webkit-tap-highlight-color: transparent; }
 .filter.active { color: var(--espresso); background: var(--amber); border-color: var(--amber); font-weight: 600; }
 
 .project-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 22px; }
+.projects-more {
+  margin: 26px 0 0;
+  color: var(--sand);
+  font-family: "Instrument Serif", serif;
+  font-size: 26px;
+  font-style: italic;
+  text-align: right;
+}
 .project-card {
   min-width: 0; border: 1px solid var(--border); border-radius: 14px;
   background: var(--card); display: flex; flex-direction: column;
@@ -387,8 +395,15 @@ button, a { -webkit-tap-highlight-color: transparent; }
 .arsenal-card li {
   padding: 9px 0; border-bottom: 1px solid rgba(229, 169, 114, 0.08);
   color: var(--parchment); font-size: 13.5px;
+  display: flex; align-items: center; gap: 9px;
 }
 .arsenal-card li:last-child { border-bottom: 0; }
+.tech-logo {
+  width: 1em;
+  height: 1em;
+  flex: 0 0 1em;
+  object-fit: contain;
+}
 
 /* Leadership & Certifications */
 .impact-grid { display: grid; grid-template-columns: 1.35fr 0.65fr; gap: 22px; }

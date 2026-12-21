@@ -12,12 +12,12 @@ window.PORTFOLIO_DATA = {
       title: "MeetMaster — AI Meeting Intelligence App",
       category: "AI & Systems",
       stack: ["React Native", "Expo", "Gemini API", "Cross-Platform Audio"],
-      summary: "Cross-platform mobile app that transcribes meetings, diarizes speakers, extracts action items and deadlines, and supports Q&A chat with PDF export.",
+      summary: "MeetMaster is a mobile-first meeting assistant that records or imports audio, transcribes discussions, identifies speakers, and extracts summaries and action items with Gemini AI. Users can ask meeting-specific questions, track deadlines, set reminders, and export the minutes as a PDF.",
       image: null,
       schematic: "meetmaster",
       badge: "AI SYSTEMS",
       live: null,
-      code: null,
+      code: "https://github.com/Pre-rana/MeetMaster",
       problem: "Meeting context gets scattered across raw recordings, half-written notes, and forgotten action items. Teams need one searchable, structured record immediately after a call.",
       flow: "Audio Capture / Blob Pipeline → Gemini Multimodal Transcription & Extraction → Local Session Store & Q&A Context → Structured PDF Generator",
       decisions: [
@@ -46,25 +46,6 @@ window.PORTFOLIO_DATA = {
       ]
     },
     {
-      id: "cert-audit",
-      title: "CertAudit AI — Certificate Forensics",
-      category: "AI & Systems",
-      stack: ["Python", "PDF Analysis", "Gemini API", "web3.py", "Ethereum Sepolia"],
-      summary: "Architecture concept for certificate forensics combining PDF metadata/font anomaly detection, live QR/URL cross-checking, on-chain hash lookup, and evidence reporting.",
-      image: null,
-      schematic: "certaudit",
-      badge: "ARCHITECTURE SKELETON",
-      live: null,
-      code: null,
-      problem: "Manual verification of student-submitted online certificates cannot catch subtle Canva/Photoshop edits, name-swapped PDFs, or policy mismatches at scale.",
-      flow: "PDF / QR Intake → Metadata & Font Anomaly Scan → Live Issuer URL & Sepolia Hash Check → Evidence Report",
-      decisions: [
-        "Treated metadata forensics, live URL matching, and on-chain hash lookup as independent signals to avoid single-point failure.",
-        "Keep verification evidence separate from final interpretation so independent signals remain auditable.",
-        "Anchored only SHA-256 hashes on Ethereum Sepolia to keep verification tamper-evident with zero PII on-chain."
-      ]
-    },
-    {
       id: "dharohar",
       title: "Dharohar — Artisan Commerce Platform",
       category: "Full-Stack",
@@ -87,7 +68,7 @@ window.PORTFOLIO_DATA = {
       id: "linux-file-system",
       title: "Linux Automated File System Utility",
       category: "Security & Low-Level",
-      stack: ["C", "Linux OS", "POSIX System Calls"],
+      stack: ["C", "Linux OS", "Low-Level File I/O"],
       summary: "Terminal-based directory automation tool built directly on Linux system calls and file I/O to classify and organize large file collections.",
       image: "linux.png",
       schematic: null,
@@ -95,9 +76,9 @@ window.PORTFOLIO_DATA = {
       live: null,
       code: "https://github.com/Pre-rana/FileSystemOrganizerLinux",
       problem: "Manual file sorting across large local directories breaks down quickly and introduces naming collisions or accidental overwrites.",
-      flow: "Directory Traversal → POSIX Stat & Metadata Read → Rule-Based Classification → Safe File I/O & Atomic Move",
+      flow: "Directory Traversal → Linux Metadata Read → Rule-Based Classification → Safe File I/O & Atomic Move",
       decisions: [
-        "Interfaced directly with POSIX system calls to control file descriptors, permissions, and directory entries at the OS boundary.",
+        "Used low-level Linux file and directory APIs to control file descriptors, permissions, and OS-level metadata.",
         "Validated source and target paths before executing moves to prevent destructive overwrites.",
         "Isolated classification rules from I/O execution so new directory mappings can be added without rewriting core logic."
       ]

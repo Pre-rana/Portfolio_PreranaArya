@@ -59,36 +59,7 @@ function getSchematicSvg(type) {
       </div>`;
   }
 
-  return `
-    <div class="schematic-preview" aria-label="CertAudit AI forensic architecture schematic">
-      <svg viewBox="0 0 460 210" fill="none" xmlns="http://www.w3.org/2000/svg">
-        <rect x="16" y="72" width="88" height="66" rx="8" fill="#1A130E" stroke="rgba(229,169,114,0.35)" />
-        <text x="60" y="101" text-anchor="middle" fill="#E8B88A" font-family="JetBrains Mono" font-size="10">PDF / QR</text>
-        <text x="60" y="118" text-anchor="middle" fill="#938273" font-family="JetBrains Mono" font-size="9">Python</text>
-
-        <path d="M104 105 H148" stroke="#D99B66" stroke-width="1.3" />
-        <path d="M148 54 V156" stroke="rgba(229,169,114,0.45)" stroke-width="1.2" />
-        <path d="M148 54 H172 M148 105 H172 M148 156 H172" stroke="#D99B66" stroke-width="1.3" />
-
-        <rect x="174" y="34" width="124" height="38" rx="6" fill="#211812" stroke="rgba(229,169,114,0.35)" />
-        <text x="236" y="57" text-anchor="middle" fill="#F4EDE4" font-family="JetBrains Mono" font-size="9.5">Metadata / Fonts</text>
-
-        <rect x="174" y="86" width="124" height="38" rx="6" fill="#211812" stroke="#D99B66" />
-        <text x="236" y="109" text-anchor="middle" fill="#F4EDE4" font-family="JetBrains Mono" font-size="9.5">Sepolia Hash</text>
-
-        <rect x="174" y="138" width="124" height="38" rx="6" fill="#211812" stroke="rgba(229,169,114,0.35)" />
-        <text x="236" y="161" text-anchor="middle" fill="#F4EDE4" font-family="JetBrains Mono" font-size="9.5">Evidence Check</text>
-
-        <path d="M298 54 H322 M298 105 H322 M298 156 H322" stroke="#D99B66" stroke-width="1.3" />
-        <path d="M322 54 V156" stroke="rgba(229,169,114,0.45)" stroke-width="1.2" />
-        <path d="M322 105 H348" stroke="#D99B66" stroke-width="1.4" />
-        <polygon points="348,101 356,105 348,109" fill="#D99B66" />
-
-        <rect x="358" y="68" width="88" height="74" rx="8" fill="#1A130E" stroke="#D99B66" />
-        <text x="402" y="101" text-anchor="middle" fill="#E8B88A" font-family="JetBrains Mono" font-size="10">AUDIT</text>
-        <text x="402" y="118" text-anchor="middle" fill="#C2B3A3" font-family="JetBrains Mono" font-size="9">VERDICT</text>
-      </svg>
-    </div>`;
+  return `<div class="schematic-preview" aria-label="Project architecture preview"></div>`;
 }
 
 function renderProjects(filter = "All") {
