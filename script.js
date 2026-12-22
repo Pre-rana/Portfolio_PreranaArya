@@ -133,6 +133,7 @@ renderProjects();
 
 /* Architecture Drawer */
 function openDrawer(projectId) {
+  closeMenu();
   const project = data.projects.find((item) => item.id === projectId);
   if (!project) return;
 
@@ -178,10 +179,27 @@ function closeDrawer() {
   document.querySelector(".architecture-drawer").setAttribute("aria-hidden", "true");
 }
 
+function openMenu() {
+  document.body.classList.add("menu-open");
+  const menu = document.querySelector(".mobile-menu");
+  menu.setAttribute("aria-hidden", "false");
+  document.querySelector("#menu-toggle").setAttribute("aria-expanded", "true");
+  document.querySelector(".menu-close").focus();
+}
+
+function closeMenu() {
+  document.body.classList.remove("menu-open");
+  document.querySelector(".mobile-menu").setAttribute("aria-hidden", "true");
+  document.querySelector("#menu-toggle").setAttribute("aria-expanded", "false");
+}
+
 document.addEventListener("click", (event) => {
   const drawerButton = event.target.closest("[data-open-drawer]");
   if (drawerButton) openDrawer(drawerButton.dataset.openDrawer);
   if (event.target.closest("[data-close-drawer]")) closeDrawer();
+  if (event.target.closest("#menu-toggle")) openMenu();
+  if (event.target.closest("[data-close-menu]")) closeMenu();
+  if (event.target.closest(".mobile-menu nav a")) closeMenu();
 });
 
 /* Command Palette */
@@ -223,6 +241,7 @@ function renderPalette(query = "") {
 }
 
 function openPalette() {
+  closeMenu();
   closeDrawer();
   document.body.classList.add("palette-open");
   document.querySelector(".command-palette").setAttribute("aria-hidden", "false");
@@ -256,6 +275,7 @@ document.addEventListener("keydown", (event) => {
   if (event.key === "Escape") {
     closePalette();
     closeDrawer();
+    closeMenu();
   }
   if (document.body.classList.contains("palette-open") && (event.key === "ArrowDown" || event.key === "ArrowUp")) {
     event.preventDefault();

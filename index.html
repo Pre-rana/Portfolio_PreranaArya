@@ -50,6 +50,9 @@
           <svg class="sun-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="5"></circle><line x1="12" y1="1" x2="12" y2="3"></line><line x1="12" y1="21" x2="12" y2="23"></line><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line><line x1="1" y1="12" x2="3" y2="12"></line><line x1="21" y1="12" x2="23" y2="12"></line><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line></svg>
           <svg class="moon-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path></svg>
         </button>
+        <button class="menu-toggle" id="menu-toggle" type="button" aria-label="Open navigation menu" aria-controls="mobile-menu" aria-expanded="false">
+          <span></span><span></span><span></span>
+        </button>
       </div>
     </div>
   </header>
@@ -327,6 +330,21 @@ Currently evaluating core security guarantees, signal robustness, and runtime ef
   <aside class="architecture-drawer" role="dialog" aria-modal="true" aria-labelledby="drawer-title" aria-hidden="true">
     <button class="drawer-close" type="button" data-close-drawer aria-label="Close architecture drawer">×</button>
     <div id="drawer-content"></div>
+  </aside>
+
+  <div class="menu-backdrop" data-close-menu></div>
+  <aside class="mobile-menu" id="mobile-menu" role="dialog" aria-modal="true" aria-label="Navigation menu" aria-hidden="true">
+    <button class="menu-close" type="button" data-close-menu aria-label="Close navigation menu">×</button>
+    <span class="mobile-menu-kicker">Menu</span>
+    <nav aria-label="Mobile navigation">
+      <a href="#work">Work</a>
+      <a href="#lab">Active Lab</a>
+      <a href="#experience">Experience</a>
+      <a href="#arsenal">Tech Arsenal</a>
+      <a href="#achievements">Hacks &amp; Certis</a>
+      <a href="#leadership">Impact</a>
+      <a href="#contact">Contact</a>
+    </nav>
   </aside>
 
   <div class="palette-backdrop" data-close-palette></div>
