@@ -1,5 +1,5 @@
 # Portfolio_PreranaArya
-This is a personal portfolio page made to showcase my technical journey and work.
+This is a personal portfolio page made to showcase my technical journey and projects.
 
 ## Overview
 Focused on Full-Stack Development and AI Engineering. This site serves as a showcase for my technical projects, my research work and other academic/non academic pursuits.

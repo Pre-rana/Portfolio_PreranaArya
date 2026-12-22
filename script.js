@@ -299,10 +299,24 @@ document.querySelector("#copy-email").addEventListener("click", (event) => copyE
 
 document.querySelector(".contact-form").addEventListener("submit", (event) => {
   event.preventDefault();
-  const formData = new FormData(event.currentTarget);
-  const subject = encodeURIComponent(`Portfolio inquiry from ${formData.get("name")}`);
-  const body = encodeURIComponent(`${formData.get("message")}\n\nReply to: ${formData.get("email")}`);
-  location.href = `mailto:${data.email}?subject=${subject}&body=${body}`;
+  const form = event.currentTarget;
+  const formData = new FormData(form);
+  const name = formData.get("name").trim();
+  const email = formData.get("email").trim();
+  const message = formData.get("message").trim();
+  const subject = `Portfolio inquiry from ${name}`;
+  const body = `${message}\n\nFrom: ${name}\nReply to: ${email}`;
+  const status = form.querySelector(".contact-form-status");
+
+  const gmailUrl = `https://mail.google.com/mail/?view=cm&fs=1&to=${encodeURIComponent(data.email)}&su=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+  const mailWindow = window.open(gmailUrl, "_blank", "noopener,noreferrer");
+
+  if (!mailWindow) {
+    const mailtoUrl = `mailto:${data.email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+    window.location.href = mailtoUrl;
+  }
+
+  status.textContent = "Your email draft is ready. Review it and press Send.";
 });
 
 /* Scroll Reveal */
@@ -329,6 +343,17 @@ function observeReveal() {
   elements.forEach((el) => revealObserver.observe(el));
 }
 observeReveal();
+
+/* Theme Toggle */
+const themeToggle = document.getElementById("theme-toggle");
+if (themeToggle) {
+  themeToggle.addEventListener("click", () => {
+    const current = document.documentElement.getAttribute("data-theme");
+    const next = current === "light" ? "dark" : "light";
+    document.documentElement.setAttribute("data-theme", next);
+    localStorage.setItem("theme", next);
+  });
+}
 
 /* Active Nav Highlight on Scroll */
 const sections = [...document.querySelectorAll("main section[id]")];
@@ -382,15 +407,15 @@ if (!coarsePointer && !reducedMotion) {
     }
 
     const now = performance.now();
-    if (now - lastSpark > 85) {
-      const count = Math.random() > 0.4 ? 2 : 1;
+    if (now - lastSpark > 45) {
+      const count = Math.random() > 0.3 ? 2 : 1; 
       for (let i = 0; i < count; i += 1) {
         const spark = document.createElement("span");
         spark.className = "firefly";
-        spark.style.left = `${event.clientX + (Math.random() * 14 - 7)}px`;
-        spark.style.top = `${event.clientY + (Math.random() * 14 - 7)}px`;
-        spark.style.setProperty("--dx", `${Math.random() * 34 - 17}px`);
-        spark.style.setProperty("--dy", `${Math.random() * 28 - 22}px`);
+        spark.style.left = `${event.clientX + (Math.random() * 34 - 17)}px`;
+        spark.style.top = `${event.clientY + (Math.random() * 34 - 17)}px`;
+        spark.style.setProperty("--dx", `${Math.random() * 54 - 27}px`);
+        spark.style.setProperty("--dy", `${Math.random() * 44 - 30}px`);
         document.body.appendChild(spark);
         spark.addEventListener("animationend", () => spark.remove());
       }
