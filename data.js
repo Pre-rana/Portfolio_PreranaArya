@@ -90,14 +90,16 @@ window.PORTFOLIO_DATA = {
       status: null,
       company: "C-DAC Noida",
       role: "Ethical Hacking & Penetration Testing Intern",
-      detail: "Conducted network reconnaissance, packet analysis, and security monitoring using Wireshark, Security Onion, Arkime, and Amass on Linux environments."
+      detail: "Conducted network reconnaissance, packet analysis, and security monitoring using Wireshark, Security Onion, Arkime, and Amass on Linux environments.",
+      certificate: "Cybersecurity Internship Certificate CDAC Noida.pdf"
     },
     {
       date: "MAY 2024 – JUL 2024",
       status: null,
       company: "Dept. of AI & DS, IGDTUW",
       role: "Mobile Application Developer Intern",
-      detail: "Built UniLog, a Flutter-based mobile ERP application for college academic and administrative workflows; contributed across sprint planning and performance optimization."
+      detail: "Built UniLog, a Flutter-based mobile ERP application for college academic and administrative workflows; contributed across sprint planning and performance optimization.",
+      certificate: "Mobile App Development with AI Internship Certificate Prerana Arya.pdf"
     }
   ]
 };

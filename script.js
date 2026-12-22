@@ -98,19 +98,26 @@ function renderProjects(filter = "All") {
 
 function renderExperience() {
   const list = document.querySelector("#experience-list");
-  list.innerHTML = data.experience.map((item) => `
-    <article class="timeline-item reveal">
-      <div class="timeline-date">
-        ${escapeHtml(item.date)}
-        ${item.status ? `<br><span>${escapeHtml(item.status)}</span>` : ""}
-      </div>
-      <div>
-        <div class="timeline-company">${escapeHtml(item.company)}</div>
-        <div class="timeline-role">${escapeHtml(item.role)}</div>
-        <p class="timeline-detail">${escapeHtml(item.detail)}</p>
-      </div>
-    </article>
-  `).join("");
+  list.innerHTML = data.experience.map((item) => {
+    const certLink = item.certificate ? `
+      <div class="timeline-actions" style="margin-top: 14px;">
+        <a href="${escapeHtml(item.certificate)}" target="_blank" rel="noopener" class="text-link" style="font-size: 11px; color: var(--gold);">View Internship Certificate <span>↗</span></a>
+      </div>` : "";
+
+    return `
+      <article class="timeline-item reveal">
+        <div class="timeline-date">
+          ${escapeHtml(item.date)}
+          ${item.status ? `<br><span>${escapeHtml(item.status)}</span>` : ""}
+        </div>
+        <div>
+          <div class="timeline-company">${escapeHtml(item.company)}</div>
+          <div class="timeline-role">${escapeHtml(item.role)}</div>
+          <p class="timeline-detail">${escapeHtml(item.detail)}</p>
+          ${certLink}
+        </div>
+      </article>`;
+  }).join("");
 }
 
 document.querySelectorAll(".filter").forEach((button) => {
@@ -183,6 +190,7 @@ const paletteItems = [
   { label: "Active Lab", detail: "Section", action: () => { location.hash = "lab"; } },
   { label: "Experience", detail: "Section", action: () => { location.hash = "experience"; } },
   { label: "Technical Arsenal", detail: "Section", action: () => { location.hash = "arsenal"; } },
+  { label: "Hackathons and Certifications", detail: "Section", action: () => { location.hash = "achievements"; } },
   { label: "Leadership & Impact", detail: "Section", action: () => { location.hash = "leadership"; } },
   { label: "Contact", detail: "Section", action: () => { location.hash = "contact"; } },
   { label: "Copy Email Address", detail: "Action", action: () => copyEmail() },
