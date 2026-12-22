@@ -4,7 +4,8 @@ window.PORTFOLIO_DATA = {
   socials: {
     github: "https://github.com/Pre-rana",
     linkedin: "https://linkedin.com/in/prerana-arya-84b020283",
-    x: "https://x.com/PreranaSays"
+    x: "https://x.com/PreranaSays",
+    instagram: "https://instagram.com/chordially_prerana"
   },
   projects: [
     {
