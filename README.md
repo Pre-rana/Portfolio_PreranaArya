@@ -1,5 +1,4 @@
 # Portfolio_PreranaArya
-# Prerana Arya — Portfolio
 This is a personal portfolio page made to showcase my technical journey and work.
 
 ## Overview
