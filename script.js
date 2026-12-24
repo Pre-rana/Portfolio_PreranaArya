@@ -73,8 +73,8 @@ function renderProjects(filter = "All") {
       ? `<img src="${escapeHtml(project.image)}" alt="${escapeHtml(project.title)} preview" loading="lazy">`
       : getSchematicSvg(project.schematic);
     const badge = project.badge ? `<span class="project-badge">${escapeHtml(project.badge)}</span>` : "";
-    const live = project.live ? `<a href="${escapeHtml(project.live)}" target="_blank" rel="noopener">Live ↗</a>` : "";
-    const code = project.code ? `<a href="${escapeHtml(project.code)}" target="_blank" rel="noopener">Code ↗</a>` : "";
+    const live = project.live ? `<a href="${escapeHtml(project.live)}" target="_blank" rel="noopener">Live â†—</a>` : "";
+    const code = project.code ? `<a href="${escapeHtml(project.code)}" target="_blank" rel="noopener">Code â†—</a>` : "";
 
     return `
       <article class="project-card spotlight-card reveal" data-project="${escapeHtml(project.id)}">
@@ -86,7 +86,7 @@ function renderProjects(filter = "All") {
           <div class="tech-tags">${project.stack.map((item) => `<span class="tech-tag">${escapeHtml(item)}</span>`).join("")}</div>
           <div class="project-actions">
             ${live}${code}
-            <button class="architecture-button" type="button" data-open-drawer="${escapeHtml(project.id)}">View Architecture →</button>
+            <button class="architecture-button" type="button" data-open-drawer="${escapeHtml(project.id)}">View Architecture â†’</button>
           </div>
         </div>
       </article>`;
@@ -101,7 +101,7 @@ function renderExperience() {
   list.innerHTML = data.experience.map((item) => {
     const certLink = item.certificate ? `
       <div class="timeline-actions" style="margin-top: 14px;">
-        <a href="${escapeHtml(item.certificate)}" target="_blank" rel="noopener" class="text-link" style="font-size: 11px; color: var(--gold);">View Internship Certificate <span>↗</span></a>
+        <a href="${escapeHtml(item.certificate)}" target="_blank" rel="noopener" class="text-link" style="font-size: 11px; color: var(--gold);">View Internship Certificate <span>â†—</span></a>
       </div>` : "";
 
     return `
@@ -137,19 +137,19 @@ function openDrawer(projectId) {
   const project = data.projects.find((item) => item.id === projectId);
   if (!project) return;
 
-  const flowSteps = project.flow.split("→").map((step) => step.trim()).filter(Boolean);
+  const flowSteps = project.flow.split("â†’").map((step) => step.trim()).filter(Boolean);
   const flowHtml = flowSteps.map((step, idx) => `
     <div class="flow-step"><span class="flow-step-num">0${idx + 1}</span><span>${escapeHtml(step)}</span></div>
-    ${idx < flowSteps.length - 1 ? '<div class="flow-arrow">↓</div>' : ""}
+    ${idx < flowSteps.length - 1 ? '<div class="flow-arrow">â†“</div>' : ""}
   `).join("");
 
   const links = [
-    project.live ? `<a href="${escapeHtml(project.live)}" target="_blank" rel="noopener">Open Live Demo ↗</a>` : "",
-    project.code ? `<a href="${escapeHtml(project.code)}" target="_blank" rel="noopener">View Source Code ↗</a>` : ""
+    project.live ? `<a href="${escapeHtml(project.live)}" target="_blank" rel="noopener">Open Live Demo â†—</a>` : "",
+    project.code ? `<a href="${escapeHtml(project.code)}" target="_blank" rel="noopener">View Source Code â†—</a>` : ""
   ].filter(Boolean).join("");
 
   document.querySelector("#drawer-content").innerHTML = `
-    <span class="drawer-kicker">${escapeHtml(project.category)} · Architecture Spec</span>
+    <span class="drawer-kicker">${escapeHtml(project.category)} Â· Architecture Spec</span>
     <h2 id="drawer-title">${escapeHtml(project.title)}</h2>
     <section class="drawer-section">
       <h3>Problem</h3>
@@ -310,7 +310,7 @@ async function copyEmail(button) {
   const target = button || document.querySelector("#copy-email");
   if (target) {
     const original = target.innerHTML;
-    target.textContent = "Copied ✓";
+    target.textContent = "Copied âœ“";
     setTimeout(() => { target.innerHTML = original; }, 1600);
   }
 }
