@@ -269,6 +269,33 @@ button, a { -webkit-tap-highlight-color: transparent; }
   font-size: 15.5px; line-height: 1.8;
 }
 .hero-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; margin-top: 32px; }
+.refresh-fact {
+  max-width: 700px;
+  margin-top: 22px;
+  padding: 13px 16px;
+  display: flex;
+  align-items: flex-start;
+  gap: 13px;
+  border: 1px solid var(--border);
+  border-radius: 9px;
+  background: rgba(217, 155, 102, 0.055);
+}
+.fact-label {
+  flex-shrink: 0;
+  margin-top: 2px;
+  color: var(--amber);
+  font-family: "JetBrains Mono", monospace;
+  font-size: 9px;
+  line-height: 1.5;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+.refresh-fact p {
+  margin: 0;
+  color: var(--sand);
+  font-size: 13px;
+  line-height: 1.65;
+}
 
 .button {
   height: 46px; display: inline-flex; align-items: center; justify-content: center; gap: 10px;
@@ -832,6 +859,9 @@ button, a { -webkit-tap-highlight-color: transparent; }
   .hero .bio { max-width: 100%; font-size: 14.5px; line-height: 1.75; overflow-wrap: anywhere; }
   .hero-actions { gap: 10px; }
   .hero-actions .button { max-width: 100%; }
+  .refresh-fact {
+    margin-top: 18px;
+  }
   .proof-strip { grid-template-columns: repeat(2, minmax(0, 1fr)); margin-top: 28px; }
   .proof-strip div { min-width: 0; border-bottom: 1px solid var(--border); padding: 14px 12px; }
   .proof-strip div:nth-child(2) { border-right: 0; }

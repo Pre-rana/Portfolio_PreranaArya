@@ -22,6 +22,38 @@ if (typedNameText) {
   }
 }
 
+const refreshFacts = [
+  "Octopuses have three hearts and blue blood.",
+  "The Eiffel Tower can grow more than 15 cm taller during hot summer days.",
+  "NASA's Voyager 1 is carrying a golden record with sounds and images from Earth.",
+  "A teaspoon of neutron star material would weigh about six billion tons.",
+  "The first computer bug was an actual moth found inside a Harvard Mark II computer.",
+  "There are more possible iterations of a chess game than atoms in the observable universe.",
+  "Honey never spoils; sealed honey has been found intact in ancient Egyptian tombs.",
+  "Bananas are berries, but strawberries are not.",
+  "A day on Venus is longer than a year on Venus.",
+  "The shortest war in history lasted only 38 to 45 minutes.",
+  "Your small intestine is roughly three times your height.",
+  "Wombat poop is cube-shaped.",
+];
+
+function showRefreshFact() {
+  const factElement = document.querySelector("#refresh-fact");
+  if (!factElement) return;
+
+  const previousIndex = Number(sessionStorage.getItem("refreshFactIndex"));
+  let nextIndex = Math.floor(Math.random() * refreshFacts.length);
+
+  if (refreshFacts.length > 1 && nextIndex === previousIndex) {
+    nextIndex = (nextIndex + 1 + Math.floor(Math.random() * (refreshFacts.length - 1))) % refreshFacts.length;
+  }
+
+  sessionStorage.setItem("refreshFactIndex", String(nextIndex));
+  factElement.textContent = refreshFacts[nextIndex];
+}
+
+showRefreshFact();
+
 function escapeHtml(value) {
   const el = document.createElement("div");
   el.textContent = value;
