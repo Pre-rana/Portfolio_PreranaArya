@@ -23,18 +23,21 @@ if (typedNameText) {
 }
 
 const refreshFacts = [
-  "Octopuses have three hearts and blue blood.",
-  "The Eiffel Tower can grow more than 15 cm taller during hot summer days.",
-  "NASA's Voyager 1 is carrying a golden record with sounds and images from Earth.",
-  "A teaspoon of neutron star material would weigh about six billion tons.",
-  "The first computer bug was an actual moth found inside a Harvard Mark II computer.",
-  "There are more possible iterations of a chess game than atoms in the observable universe.",
-  "Honey never spoils; sealed honey has been found intact in ancient Egyptian tombs.",
-  "Bananas are berries, but strawberries are not.",
-  "A day on Venus is longer than a year on Venus.",
-  "The shortest war in history lasted only 38 to 45 minutes.",
-  "Your small intestine is roughly three times your height.",
-  "Wombat poop is cube-shaped.",
+  "Bitcoin's Genesis Block hides a 2009 bank-bailout headline—and its 50 BTC reward can never be spent.",
+  "Satoshi Nakamoto launched Bitcoin with a 9-page PDF in 2008, then vanished in 2011.",
+  "The richest Bitcoin owner is widely believed to be Satoshi Nakamoto, who is estimated to have mined ~1.1 million BTC",
+  "The first real-world Bitcoin purchase was two Papa John's pizzas for 10,000 BTC in 2010.",
+  "Google's Nano Banana was named at 2:30 a.m. by PM Naina Raisinghani mashing up two nicknames.",
+  "Every image generated with Nano Banana carries an invisible SynthID watermark.",
+  "Project Astra spans Android phones and prototype AI glasses with cross-device multimodal memory.",
+  "Project Astra has a Visual Interpreter prototype built with the blind and low-vision community.",
+  "Andrej Karpathy coined 'vibe coding' in Feb 2025—Collins Dictionary made it Word of the Year.",
+  "The 2017 Transformer paper listed its 8 authors in random order—all 8 have now left Google.",
+  "'Attention Is All You Need' surpassed 150,000 citations by 2026.",
+  "AI pioneers John Hopfield and Geoffrey Hinton won the 2024 Nobel Prize in Physics.",
+  "AlphaFold shared the 2024 Chemistry Nobel—its database holds 200 million protein structures.",
+  "Google's 105-qubit Willow chip ran a benchmark in under 5 minutes vs. 10 septillion years classically.",
+  "NIST finalized FIPS 204 (ML-DSA) in 2024, standardizing CRYSTALS-Dilithium for the quantum era.",
 ];
 
 function showRefreshFact() {
