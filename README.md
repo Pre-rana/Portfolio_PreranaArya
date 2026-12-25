@@ -1,5 +1,5 @@
 # Portfolio_PreranaArya
-This is a personal portfolio page made to showcase my technical journey and projects.
+This is a personal portfolio page made to showcase my technical journey and projects.\
 Portfolio Link: <a href="https://pre-rana.github.io/Portfolio_PreranaArya/"> Portfolio </a>
 
 ## Overview
