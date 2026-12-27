@@ -166,6 +166,91 @@ document.querySelectorAll(".filter").forEach((button) => {
 renderExperience();
 renderProjects();
 
+/* GitHub contribution activity */
+const githubGrid = document.querySelector("#github-grid");
+const githubTotal = document.querySelector("#github-total");
+const githubMonths = document.querySelector("#github-months");
+const githubYear = document.querySelector("#github-year");
+const githubStack = document.querySelector("#github-stack");
+
+function renderGithubMonths(year) {
+  if (!githubMonths) return;
+  const monthNames = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
+  if (year !== "last") {
+    githubMonths.innerHTML = monthNames.map((month) => `<span>${month}</span>`).join("");
+    return;
+  }
+  const now = new Date();
+  let startMonth = now.getMonth() - 11;
+  if (startMonth < 0) startMonth += 12;
+  githubMonths.innerHTML = monthNames
+    .slice(startMonth)
+    .concat(monthNames.slice(0, startMonth))
+    .map((month) => `<span>${month}</span>`)
+    .join("");
+}
+
+async function renderGithubActivity(year = "last") {
+  if (!githubGrid) return;
+  renderGithubMonths(year);
+  if (githubTotal) githubTotal.textContent = "Loading GitHub activity...";
+
+  try {
+    const response = await fetch(`https://github-contributions-api.jogruber.de/v4/Pre-rana?y=${encodeURIComponent(year)}`, {
+      headers: { "Accept": "application/json" }
+    });
+    if (!response.ok) throw new Error("GitHub activity request failed");
+    const payload = await response.json();
+    const contributions = Array.isArray(payload.contributions) ? payload.contributions : [];
+
+    githubGrid.innerHTML = contributions.map((item) => {
+      const date = new Date(`${item.date}T12:00:00`);
+      const label = `${item.count} contribution${item.count === 1 ? "" : "s"} on ${date.toLocaleDateString("en-US", { month: "short", day: "numeric", year: "numeric" })}`;
+      return `<span class="github-cell level-${item.level}" title="${escapeHtml(label)}" aria-label="${escapeHtml(label)}"></span>`;
+    }).join("");
+
+    const total = year === "last"
+      ? payload.total && payload.total.lastYear
+      : payload.total && payload.total[year];
+    if (githubTotal) {
+      const contributionTotal = Number.isFinite(total)
+        ? total
+        : contributions.reduce((sum, item) => sum + item.count, 0);
+      githubTotal.textContent = `${contributionTotal} contributions in ${year === "last" ? "the last 12 months" : year}`;
+    }
+  } catch (error) {
+    githubGrid.innerHTML = `<img src="https://ghchart.rshah.org/E8B88A/Pre-rana" alt="Pre-rana GitHub contribution chart" style="width:100%; height:88px; object-fit:contain;">`;
+    if (githubTotal) githubTotal.textContent = "View GitHub activity";
+  }
+}
+
+async function renderGithubStack() {
+  if (!githubStack) return;
+  try {
+    const response = await fetch("https://api.github.com/users/Pre-rana/repos?per_page=100&sort=updated");
+    if (!response.ok) throw new Error("Repository request failed");
+    const repos = await response.json();
+    const recentRepos = repos
+      .filter((repo) => !repo.fork && repo.pushed_at)
+      .sort((a, b) => new Date(b.pushed_at) - new Date(a.pushed_at))
+      .slice(0, 12);
+    const languages = [...new Set(recentRepos.map((repo) => repo.language).filter(Boolean))].slice(0, 6);
+
+    githubStack.textContent = languages.length
+      ? `Currently building with: ${languages.join(" · ")}`
+      : "Currently building with: GitHub repositories";
+  } catch (error) {
+    githubStack.textContent = "Currently building with: GitHub repositories";
+  }
+}
+
+if (githubYear) {
+  githubYear.addEventListener("change", () => renderGithubActivity(githubYear.value));
+}
+
+renderGithubActivity();
+renderGithubStack();
+
 /* Architecture Drawer */
 function openDrawer(projectId) {
   closeMenu();
