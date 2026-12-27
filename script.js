@@ -226,21 +226,79 @@ async function renderGithubActivity(year = "last") {
 
 async function renderGithubStack() {
   if (!githubStack) return;
-  try {
-    const response = await fetch("https://api.github.com/users/Pre-rana/repos?per_page=100&sort=updated");
-    if (!response.ok) throw new Error("Repository request failed");
-    const repos = await response.json();
-    const recentRepos = repos
-      .filter((repo) => !repo.fork && repo.pushed_at)
-      .sort((a, b) => new Date(b.pushed_at) - new Date(a.pushed_at))
-      .slice(0, 12);
-    const languages = [...new Set(recentRepos.map((repo) => repo.language).filter(Boolean))].slice(0, 6);
+  const EXCLUDE_REPOS = ["Pre-rana.github.io"];
+  const languageIcons = {
+    "Python": "python",
+    "React": "react",
+    "JavaScript": "javascript",
+    "C++": "cplusplus",
+    "C": "c",
+    "HTML": "html5",
+    "CSS": "css",
+    "Dart": "dart",
+    "Java": "openjdk",
+    "TypeScript": "typescript"
+  };
 
-    githubStack.textContent = languages.length
-      ? `Currently building with: ${languages.join(" · ")}`
-      : "Currently building with: GitHub repositories";
+  try {
+    let repos = [];
+    const authenticatedResponse = await fetch(
+      "https://api.github.com/user/repos?affiliation=owner,collaborator&sort=pushed&direction=desc&per_page=15"
+    );
+
+    if (authenticatedResponse.ok) {
+      repos = await authenticatedResponse.json();
+    } else {
+      const publicResponse = await fetch(
+        "https://api.github.com/users/Pre-rana/repos?sort=pushed&direction=desc&per_page=15"
+      );
+      if (!publicResponse.ok) throw new Error("Repository request failed");
+      repos = await publicResponse.json();
+    }
+
+    const recentRepos = repos
+      .filter((repo) => !repo.fork && !repo.archived && repo.pushed_at)
+      .filter((repo) => !EXCLUDE_REPOS.includes(repo.name))
+      .sort((a, b) => new Date(b.pushed_at) - new Date(a.pushed_at))
+      .slice(0, 2);
+
+    const languages = [];
+    for (const repo of recentRepos) {
+      const languageResponse = await fetch(repo.languages_url);
+      if (languageResponse.ok) {
+        const languageMap = await languageResponse.json();
+        Object.keys(languageMap).forEach((language) => {
+          if (!languages.includes(language)) languages.push(language);
+        });
+      } else if (repo.language && !languages.includes(repo.language)) {
+        languages.push(repo.language);
+      }
+    }
+
+    const visibleLanguages = languages.slice(0, 6);
+    if (!visibleLanguages.length) throw new Error("No languages found");
+
+    const repoNames = recentRepos
+      .map((repo) => `<span class="github-stack-chip github-repo-chip">${escapeHtml(repo.name)}</span>`)
+      .join("");
+    githubStack.innerHTML = `
+      <span class="github-stack-row">
+        <span class="github-stack-label">Currently working on:</span>
+        ${repoNames}
+      </span>
+      <span class="github-stack-row">
+        <span class="github-stack-label">Currently building with:</span>
+        ${visibleLanguages.map((language) => {
+          const icon = languageIcons[language];
+          const iconHtml = icon
+            ? `<img src="https://cdn.simpleicons.org/${icon}" alt="" loading="lazy">`
+            : "";
+          return `<span class="github-stack-chip">${iconHtml}<span>${escapeHtml(language)}</span></span>`;
+        }).join("")}
+      </span>
+    `;
   } catch (error) {
-    githubStack.textContent = "Currently building with: GitHub repositories";
+    githubStack.innerHTML = '<span class="github-stack-label">Currently building with:</span>';
   }
 }
 
